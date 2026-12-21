@@ -29,4 +29,8 @@ python -m http.server 8080
 
 - `index.html`: interface e lógica do editor.
 - `vendor/`: PDF.js 3.11.174 (Apache 2.0) e pdf-lib 1.17.1 (MIT), servidos localmente.
-- `assets/`: fontes Space Grotesk, DM Sans e DM Mono (OFL) e o fundo de estrelas.
+- `assets/`: fontes Fraunces, Instrument Sans, JetBrains Mono e Caveat (todas OFL, via Google Fonts) e o favicon.
+
+## Visual
+
+Inspirado em revisão de provas de gráfica: papel com grão, caneta vermelha que risca e reescreve, carimbo de "aprovado" no download e uma mesa de corte verde como área de trabalho.
