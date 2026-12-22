@@ -1,13 +1,13 @@
 # Editor de PDF
 
-Edite o texto de um PDF direto no navegador: abra o arquivo, clique no trecho, reescreva e baixe a versão nova. Nada é enviado para servidor.
+Edite o texto de um PDF direto no navegador: abra o arquivo, clique no trecho, reescreva e baixe a versão nova. O arquivo fica no navegador. Se algum trecho só puder ser coberto, o editor avisa ao salvar. Não use a ferramenta para ocultar informações sigilosas.
 
 **No ar:** https://yuyukiin.github.io/editor-pdf/
 
 ## Como funciona
 
 1. O [PDF.js](https://mozilla.github.io/pdf.js/) desenha cada página num `<canvas>` e extrai os trechos de texto com posição, tamanho e fonte.
-2. Os trechos da mesma linha são unidos e viram blocos clicáveis por cima da página. A cor de fundo e a do texto são amostradas dos pixels da própria página.
+2. Os trechos da mesma linha são unidos e viram blocos clicáveis por cima da página. A prévia ajusta a resolução ao tamanho da página e ao número de folhas. A cor de fundo e a do texto são amostradas dos pixels da própria página.
 3. Ao baixar, `apagar.js` percorre o content stream de cada página editada acompanhando a matriz de texto, calcula a posição de cada glifo e troca os que caem num trecho editado por um deslocamento do mesmo tamanho dentro de um `TJ`. O texto antigo some do arquivo e o resto da linha fica exatamente no lugar.
 4. O [pdf-lib](https://pdf-lib.js.org/) escreve o texto novo em Helvetica, Times ou Courier, pela família mais próxima da original (negrito e itálico incluídos).
 5. O PDF gerado é relido com o PDF.js. Se em algum trecho ainda sobrar texto antigo (por exemplo, dentro de um Form XObject reaproveitado em várias páginas), ele é coberto com a cor do fundo e o usuário é avisado.
